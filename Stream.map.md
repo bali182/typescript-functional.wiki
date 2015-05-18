@@ -6,7 +6,7 @@ Returns a new `Stream`, which contains the elements returned by the `mapper` fun
 ###Examples
 
 ####1. Map numbers to string
-```
+```ts
 Stream<string> numbersAsString = Streams.range(1, 5)
 	.map(num => num.toString())
 
@@ -14,7 +14,7 @@ expect(numbersAsString.toArray()).toEqual(["1", "2", "3", "4", "5"]);
 ```
 
 ####2. Parse numbers from string
-```
+```ts
 Stream<number> numbers = Streams.ofValues("1", "2", "3")
 	.filter(str => parseInt(str))
 	
@@ -22,7 +22,7 @@ expect(numbers.toArray()).toEqual([1, 2, 3]);
 ```
 
 ####2. Finding adult people (people, who are at least 21 years old)
-```
+```ts
 class Person {
 	public name: String
 	public age: number
