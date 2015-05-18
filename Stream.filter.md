@@ -9,18 +9,16 @@ Returns a new `Stream`, which will only contain the elements, for wich the param
 ```ts
 Stream<number> evenNumbers = Streams.range(0, 10)
 	.filter(num => num % 2 === 0)
-	.toArray();
 
-expect(evenNumbers).toEqual([0, 2, 4, 6, 8, 10]);
+expect(evenNumbers.toArray()).toEqual([0, 2, 4, 6, 8, 10]);
 ```
 
 ####2. Finding non-empty Strings
 ```ts
-Stream<number> nonEmptyStrings = Streams.ofValues("A", "B", "", undefined, "C")
+Stream<string> nonEmptyStrings = Streams.ofValues("A", "B", "", undefined, "C")
 	.filter(str => !!(str))
-	.toArray();
 	
-expect(nonEmptyStrings).toEqual(["A", "B", "C"]);
+expect(nonEmptyStrings.toArray()).toEqual(["A", "B", "C"]);
 ```
 
 ####2. Finding adult people (people, who are at least 21 years old)
@@ -42,7 +40,6 @@ var alice = new Person("Alice", 30);
 
 Stream<Person> adults = Streams.ofValues(bob, katy, george, alice)
 	.filter(person => person.age >= 21)
-	.toArray();
 	
-expect(adults).toEqual([bob, alice]);
+expect(adults.toArray()).toEqual([bob, alice]);
 ```
