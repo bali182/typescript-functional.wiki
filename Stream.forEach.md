@@ -1,4 +1,3 @@
-##Stream.forEach()
 ###Signature
 `forEach(consumer: (input: T) => void): void`
 
