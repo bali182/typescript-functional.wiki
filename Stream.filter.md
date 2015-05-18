@@ -1,4 +1,3 @@
-##Stream.filter()
 ###Signature
 `filter(predicate: (input: T) => boolean): Stream<T>`
 
