@@ -1,5 +1,3 @@
-Welcome to the wiki!
-
 ##Stream method reference
 
 - `forEach(consumer)` - Passes each element in the Stream to a consumer function.
