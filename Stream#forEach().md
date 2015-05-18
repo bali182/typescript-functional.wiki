@@ -7,14 +7,14 @@ Iterates on the contents of the `Stream`, and calls the consumer function with e
 ###Examples
 
 ####1. Iterating on a range
-```
+```ts
 Streams.range(0, 10).forEach(num -> {
 	console.log(num); // Logs 0, 1, 2 ... 10
 })
 ```
 
 ####2. Iterating values
-```
+```ts
 Streams.ofValues("A", "B", "C").forEach(num -> {
 	console.log(num); // Logs A, B, C
 });
