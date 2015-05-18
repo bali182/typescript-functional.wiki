@@ -15,10 +15,10 @@ expect(evenNumbers.toArray()).toEqual([0, 2, 4, 6, 8, 10]);
 
 ####2. Finding non-empty Strings
 ```ts
-Stream<string> nonEmptyStrings = Streams.ofValues("A", "B", "", undefined, "C")
+Stream<string> nonEmptyStrings = Streams.ofValues("A", "", null, "B")
 	.filter(str => !!(str))
 	
-expect(nonEmptyStrings.toArray()).toEqual(["A", "B", "C"]);
+expect(nonEmptyStrings.toArray()).toEqual(["A", "B"]);
 ```
 
 ####2. Finding adult people (people, who are at least 21 years old)
