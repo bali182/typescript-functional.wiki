@@ -36,7 +36,7 @@ var katy = new Person("Katy", 20);
 var george = new Person("George", 18);
 var alice = new Person("Alice", 30);
 
-Stream<Person> adults = Streams.ofValues(bob, katy, george, alice).forEach(person => {
+Streams.ofValues(bob, katy, george, alice).forEach(person => {
 	console.log(person.name);
 })
 ```
