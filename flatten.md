@@ -7,7 +7,12 @@ Returns a new `Stream`, which first uses the `streamify` function on all element
 
 ####1. Concatenating array of arrays
 ```ts
-var original: Stream<Array<string>> = Streams.ofArray([["A", "B"], ["C"], ["D", "E"]]);
+var array: Array<Array<string>> = [
+	["A", "B"],
+	["C"],
+	["D", "E"],
+];
+var original: Stream<Array<string>> = Streams.ofArray(array);
 var flattened: Stream<string> = original.flatten(array => Streams.ofArray(array));
 
 expect(flattened.toArray()).toEqual(["A", "B", "C", "D", "E"]);
@@ -25,5 +30,7 @@ var people: { name: string, children: Array<string> } = [
 var allChildren: Stream<string> = Arrays.stream(people)
 	.flatten(person => Arrays.stream(person.children))
 	
-expect(allChildren.toArray()).toEqual(["Robert", "Amanda", "George", "Ed", "Nucky"]);
+expect(allChildren.toArray()).toEqual([
+	"Robert", "Amanda", "George", "Ed", "Nucky"
+]);
 ```
