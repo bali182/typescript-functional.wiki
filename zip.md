@@ -30,10 +30,17 @@ class Person {
 }
 
 var ages: Stream<number> = Streams.ofValues(22, 20, 18, 30);
-var names: Stream<string> = Streams.ofValues("Bob", "Katy", "George", "Alice");
+var names: Stream<string> = Streams.ofValues(
+	"Bob", "Katy", "George", "Alice"
+);
 
-var people: Stream<Person> = names.zip(age, (name, age) => new Person(name, age));
+var people: Stream<Person> = names.zip(
+	age, 
+	(name, age) => new Person(name, age)
+);
 
-expect(people.map(p => p.name).toArray()).toEqual(["Bob", "Katy", "George", "Alice"]);
+expect(people.map(p => p.name).toArray()).toEqual([
+	"Bob", "Katy", "George", "Alice"
+]);
 expect(people.map(p => p.age).toArray()).toEqual([22, 20, 18, 30]);
 ```
