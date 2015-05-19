@@ -1,32 +1,45 @@
 ###Signature
-`last(): Optional<T>`
+`limit(amount: number): Stream<T>`
 
-Returns the last element in the `Stream` wrapped in an `Optional` if there is any, and an empty `Optional`, if the `Stream` is empty.
+Returns a new `Stream`, which limits the element count to the `amount` of elements given as parameter.
 
 ###Examples
 
-####1. Last from a range
+####1. Limit numbers from a range
 ```ts
-var one: Optional<number> = Streams.range(1, 5)
-	.last();
+var evenNumbers: Stream<number> = Streams.range(1, 5)
+	.limit(3);
 
-expect(one.isPresent()).toBe(true);
-expect(one.get()).toBe(5);
+expect(evenNumbers.toArray()).toEqual([1, 2, 3]);
 ```
 
-####2. Last from an array
+####2. Limit from an array
 ```ts
-var letterA: Optional<number> = Streams.ofArray(
-	["A", "B", "C", "D", "E"]
-).last()
+var nonEmptyStrings: Stream<number> = Streams.ofArray(["A", "B", "C", "D", "E"])
+	.limit(2)
 	
-expect(letterA.isPresent()).toBe(true);
-expect(letterA.get()).toBe("E");
+expect(nonEmptyStrings.toArray()).toEqual(["A", "B"]);
 ```
 
-####3. Last from empty
+####3. Limit from values
 ```ts
-var empty: Optional<string> = Streams.empty<string>().last();
-expect(empty.isPresent()).toBe(false);
-expect(() => empty.get()).toThrow();
+class Person {
+	public name: String
+	public age: number
+	
+	constructor(name: String, age: number) {
+		this.name = name;
+		this.age = age;
+	}
+}
+
+var bob = new Person("Bob", 22);
+var katy = new Person("Katy", 20);
+var george = new Person("George", 18);
+var alice = new Person("Alice", 30);
+
+var adults: Stream<Person> = Streams.ofValues(bob, katy, george, alice)
+	.limit(1)
+	
+expect(adults.toArray()).toEqual([bob]);
 ```
