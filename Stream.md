@@ -1,4 +1,4 @@
-##Stream method reference
+##Method reference
 
 - `forEach(consumer)` - Passes each element in the Stream to a consumer function.
 - `map(mapper)` - Creates a new Stream, which maps each element in the Stream to the return value of the mapper function.
