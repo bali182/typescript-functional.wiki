@@ -1,13 +1,13 @@
 ###Signature
-`map(mapper: (input: T) => R): Stream<R>`
+`map(mapper: (input: T) => R): Sequence<R>`
 
-Returns a new `Stream`, which contains the elements returned by the `mapper` function for each element of the original `Stream`
+Returns a new `Sequence`, which contains the elements returned by the `mapper` function for each element of the original `Sequence`
 
 ###Examples
 
 ####1. Map numbers to string
 ```ts
-var numbersAsString: Stream<string> = Streams.range(1, 5)
+var numbersAsString: Sequence<string> = Sequences.range(1, 5)
 	.map(num => num.toString())
 
 expect(numbersAsString.toArray()).toEqual(["1", "2", "3", "4", "5"]);
@@ -15,7 +15,7 @@ expect(numbersAsString.toArray()).toEqual(["1", "2", "3", "4", "5"]);
 
 ####2. Parse numbers from string
 ```ts
-var numbers: Stream<number> = Streams.ofValues("1", "2", "3")
+var numbers: Sequence<number> = Sequences.ofValues("1", "2", "3")
 	.filter(str => parseInt(str))
 	
 expect(numbers.toArray()).toEqual([1, 2, 3]);
@@ -38,7 +38,7 @@ var katy = new Person("Katy", 20);
 var george = new Person("George", 18);
 var alice = new Person("Alice", 30);
 
-var adults: Stream<Person> = Streams.ofValues(bob, katy, george, alice)
+var adults: Sequence<Person> = Sequences.ofValues(bob, katy, george, alice)
 	.map(person => person.name)
 	
 expect(adults.toArray()).toEqual(["Bob", "Katy", "George", "Alice"]);

@@ -1,13 +1,13 @@
 ###Signature
-`skip(amount: number): Stream<T>`
+`skip(amount: number): Sequence<T>`
 
-Returns a new `Stream`, which skips the `amount` of elements given as parameter.
+Returns a new `Sequence`, which skips the `amount` of elements given as parameter.
 
 ###Examples
 
 ####1. Skipping numbers from a range
 ```ts
-var evenNumbers: Stream<number> = Streams.range(1, 5)
+var evenNumbers: Sequence<number> = Sequences.range(1, 5)
 	.skip(2);
 
 expect(evenNumbers.toArray()).toEqual([3, 4, 5]);
@@ -15,7 +15,7 @@ expect(evenNumbers.toArray()).toEqual([3, 4, 5]);
 
 ####2. Skipping from an array
 ```ts
-var nonEmptyStrings: Stream<number> = Streams.ofArray([
+var nonEmptyStrings: Sequence<number> = Sequences.ofArray([
 	"A", "B", "C", "D", "E"
 ]).skip(3)
 	
@@ -39,7 +39,7 @@ var katy = new Person("Katy", 20);
 var george = new Person("George", 18);
 var alice = new Person("Alice", 30);
 
-var adults: Stream<Person> = Streams.ofValues(bob, katy, george, alice)
+var adults: Sequence<Person> = Sequences.ofValues(bob, katy, george, alice)
 	.skip(1)
 	
 expect(adults.toArray()).toEqual([katy, george, alice]);

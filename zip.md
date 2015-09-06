@@ -1,15 +1,15 @@
 ###Signature
-`zip<R, E>(other: Stream<R>, zipper: (first: T, second: R) => E): Stream<E>;`
+`zip<R, E>(other: Sequence<R>, zipper: (first: T, second: R) => E): Sequence<E>;`
 
-Returns a new `Stream`, which merges the contents of the original `Stream` with another `Stream` using a `zipper` function.
+Returns a new `Sequence`, which merges the contents of the original `Sequence` with another `Sequence` using a `zipper` function.
 
 ###Examples
 
-####1. Zip 2 string Streams
+####1. Zip 2 string Sequences
 ```ts
-var firstNames: Stream<string> = Streams.ofValues("George", "Sarah")
-var lastNames: Stream<string> = Streams.ofValues("Bush", "Johnson")
-var fullNames: Stream<string> = firstNames.zip(
+var firstNames: Sequence<string> = Sequences.ofValues("George", "Sarah")
+var lastNames: Sequence<string> = Sequences.ofValues("Bush", "Johnson")
+var fullNames: Sequence<string> = firstNames.zip(
 	lastNames, 
 	(first, last) => first + " " + last
 );
@@ -29,12 +29,12 @@ class Person {
 	}
 }
 
-var ages: Stream<number> = Streams.ofValues(22, 20, 18, 30);
-var names: Stream<string> = Streams.ofValues(
+var ages: Sequence<number> = Sequences.ofValues(22, 20, 18, 30);
+var names: Sequence<string> = Sequences.ofValues(
 	"Bob", "Katy", "George", "Alice"
 );
 
-var people: Stream<Person> = names.zip(
+var people: Sequence<Person> = names.zip(
 	age, 
 	(name, age) => new Person(name, age)
 );
