@@ -7,14 +7,14 @@ Iterates on the contents of the `Sequence`, and calls the consumer function with
 
 ####1. Iterating on a range
 ```ts
-Sequences.range(0, 10).forEach(num -> {
+Sequences.range(0, 10).forEach(num => {
 	console.log(num); // Logs 0, 1, 2 ... 10
 })
 ```
 
 ####2. Iterating values
 ```ts
-Sequences.ofValues("A", "B", "C").forEach(num -> {
+Sequences.ofValues("A", "B", "C").forEach(num => {
 	console.log(num); // Logs A, B, C
 });
 ```

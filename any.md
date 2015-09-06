@@ -1,7 +1,7 @@
 ###Signature
 `any(predicate: (input: T) => boolean): boolean`
 
-Returns `true`, if the `Sequence`, contains any elements, that matches the given `predicate`.
+Returns `true`, if the `Sequence` contains any elements, that matches the given `predicate`.
 
 ###Examples
 

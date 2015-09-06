@@ -1,7 +1,7 @@
 ###Signature
 `all(predicate: (input: T) => boolean): boolean`
 
-Returns `true`, if the `Sequence`, all the elements in the stream match the given `predicate`.
+Returns `true`, if all the elements in the sequence match the given `predicate`.
 
 ###Examples
 
@@ -39,7 +39,7 @@ var george = new Person("George", 18);
 var alice = new Person("Alice", 30);
 
 var allAdults: boolean = Sequences.ofValues(bob, katy, george, alice)
-	.any(person => person.age > 21)
+	.all(person => person.age > 21)
 	
 expect(hasYoungerThanTen).toBe(false);
 ```
